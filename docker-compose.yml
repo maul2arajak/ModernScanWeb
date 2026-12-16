@@ -1,0 +1,14 @@
+services:
+  modernscan-web:
+    build: .
+    container_name: modernscan-web
+    restart: unless-stopped
+    ports:
+      # Hanya dari komputer ini. Ubah ke "8000:8000" bila perlu diakses perangkat lain (wajib token).
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./database:/app/database
+      - ./reports:/app/reports

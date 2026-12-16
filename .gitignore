@@ -1,0 +1,32 @@
+# Python & Virtual Environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Konfigurasi rahasia lokal (JANGAN push .env ke GitHub!)
+.env
+
+# Database lokal & hasil laporan scan
+database/*.db
+database/*.sqlite3
+database/.access_token
+reports/*
+!reports/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build & cakupan
+*.egg-info/
+build/
+dist/
+.coverage
+.hypothesis/
+.schemathesis/

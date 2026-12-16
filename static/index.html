@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModernScanWeb v1.6</title>
+  <link rel="icon" type="image/png" href="/static/img/logo.png" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/static/img/logo.png" alt="Logo ModernScanWeb" />
+      <span>ModernScanWeb</span>
+    </div>
+    <div class="top-actions">
+      <button id="toggleInfoBtn" class="btn btn-sm" type="button">Cara Kerja</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ascii-banner-wrap">
+      <pre class="ascii-banner">  __  __           _                  ____                  __        __   _     
+ |  \/  | ___   __| | ___ _ __ _ __  / ___|  ___ __ _ _ __  \ \      / /__| |__  
+ | |\/| |/ _ \ / _` |/ _ \ '__| '_ \ \___ \ / __/ _` | '_ \  \ \ /\ / / _ \ '_ \ 
+ | |  | | (_) | (_| |  __/ |  | | | | ___) | (_| (_| | | | |  \ V  V /  __/ |_) |
+ |_|  |_|\___/ \__,_|\___|_|  |_| |_||____/ \___\__,_|_| |_|   \_/\_/ \___|_.__/ 
+ ================================================================================</pre>
+      <div class="banner-subtitle">Alat Cek Keamanan Website</div>
+    </div>
+
+    <section id="infoPanel" class="panel">
+      <div class="panel-head">
+        <h2>Cara Kerja (3 Langkah Mudah)</h2>
+        <button id="modePolicyBadge" class="badge st-completed" type="button" style="cursor:pointer;">Semua Mode Aktif</button>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-num">1. Masukkan Link</span>
+          <p>Ketik alamat website milikmu atau web latihan yang diizinkan.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2. Cek Otomatis</span>
+          <p>Alat ini mengecek pengaman web (HTTPS, cookie, header, file bocor, hingga tool Kali) dan menghitung skor keamanannya.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3. Lihat Nilai &amp; Solusi</span>
+          <p>Skor 0–100 (nilai A+ sampai F) untuk 11 kategori, perbandingan dengan cek sebelumnya, daftar masalah, dan cara memperbaikinya langsung muncul di bawah.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Cek Website</h2>
+        <span id="statusBadge" class="badge">SIAP</span>
+      </div>
+      <form id="scanForm">
+        <div class="scan-row">
+          <input id="targetInput" type="text" placeholder="https://website-kamu.com" required />
+          <select id="modeSelect">
+            <option value="fast">Cek Cepat</option>
+            <option value="web">Cek Web</option>
+            <option value="sqlmap">SQLMap</option>
+            <option value="full">Cek Lengkap</option>
+          </select>
+          <button id="scanBtn" type="submit" class="btn btn-primary">Mulai Cek</button>
+        </div>
+        <div class="checks">
+          <label><input id="builtinOnly" type="checkbox" /> Cek Bawaan Saja (Pasif)</label>
+          <label><input id="noDnsCheck" type="checkbox" /> Lewati Cek Email (SPF/DMARC)</label>
+          <label><input id="authorizedCheck" type="checkbox" required /> Website ini milik saya / sudah ada izin</label>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Hasil Pemeriksaan</h2>
+        <div class="top-actions">
+          <button id="downloadHtmlBtn" class="btn btn-sm" type="button" disabled>HTML</button>
+          <button id="downloadJsonBtn" class="btn btn-sm" type="button" disabled>JSON</button>
+          <button id="downloadCsvBtn" class="btn btn-sm" type="button" disabled>CSV</button>
+          <button id="downloadSarifBtn" class="btn btn-sm" type="button" disabled>SARIF</button>
+          <button id="downloadTxtBtn" class="btn btn-sm" type="button" disabled>TXT</button>
+        </div>
+      </div>
+      <div id="summaryBox" class="summary hidden"></div>
+      <div id="categoryBox" class="categories hidden"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:95px;">Bahaya</th>
+              <th style="width:200px;">Bagian</th>
+              <th>Masalah Ditemukan</th>
+              <th style="width:85px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody">
+            <tr><td colspan="4" class="muted">Belum ada hasil. Masukkan link website di atas lalu klik Mulai Cek.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Cara Memperbaiki</h2>
+        <span class="muted">Muncul otomatis jika ada masalah</span>
+      </div>
+      <div id="solutionsContainer">
+        <p class="muted" style="margin:0;">Panduan perbaikan akan muncul di sini setelah pemeriksaan selesai.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Riwayat Cek</h2>
+        <div class="top-actions">
+          <button id="deleteAllBtn" class="btn btn-sm btn-danger" type="button" disabled>Hapus Semua</button>
+          <button id="refreshHistoryBtn" class="btn btn-sm" type="button">Muat Ulang</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Website</th>
+              <th>Mode</th>
+              <th>Status</th>
+              <th>Temuan</th>
+              <th>Waktu</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="6" class="muted">Belum ada riwayat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/panduan.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
