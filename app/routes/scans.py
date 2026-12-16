@@ -75,7 +75,7 @@ async def create_scan(
     effective_builtin = req.builtin_only
 
     if app_cfg.SAFE_ACADEMIC_MODE:
-        if req.mode in ("sqlmap", "full") or not req.builtin_only:
+        if req.mode in ("sqlmap", "full", "teliti") or not req.builtin_only:
             raise HTTPException(
                 status_code=403,
                 detail="Mode Pasif aktif: hanya pemeriksaan bawaan yang diizinkan. Klik tombol mode di dashboard untuk mengaktifkan semua mode.",

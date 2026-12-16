@@ -20,7 +20,7 @@ UTCDateTime = Annotated[datetime, PlainSerializer(_as_utc_iso, return_type=str, 
 
 class ScanCreateRequest(BaseModel):
     target: str = Field(..., min_length=3, max_length=255)
-    mode: Literal["fast", "web", "sqlmap", "full"] = "fast"
+    mode: Literal["fast", "web", "sqlmap", "full", "teliti"] = "fast"
     builtin_only: bool = False
     authorized: bool = False
     no_dns: bool = False

@@ -113,7 +113,12 @@ async def run_scan_job(
         finally:
             db.close()
 
-        tool_timeout = str(max(45, min(120, SCAN_TIMEOUT_SECONDS // 3)))
+        # Mode teliti memang lama: batas waktu jauh lebih longgar daripada mode lain.
+        if mode == "teliti":
+            batas_scan, tool_timeout = max(SCAN_TIMEOUT_SECONDS, 7200), "1200"
+        else:
+            batas_scan = SCAN_TIMEOUT_SECONDS
+            tool_timeout = str(max(45, min(120, SCAN_TIMEOUT_SECONDS // 3)))
         cmd = [
             sys.executable,
             str(BASE_DIR / "modernscan.py"),
@@ -148,7 +153,7 @@ async def run_scan_job(
                 start_new_session=os.name != "nt",
             )
             stdout, stderr = await asyncio.wait_for(
-                process.communicate(), timeout=SCAN_TIMEOUT_SECONDS
+                process.communicate(), timeout=batas_scan
             )
             return_code = process.returncode
             stdout_text = stdout.decode("utf-8", errors="replace")
@@ -160,7 +165,7 @@ async def run_scan_job(
         except asyncio.TimeoutError:
             await _kill_tree(process)
             status = "timeout"
-            stderr_text = f"Pemindaian melebihi batas waktu {SCAN_TIMEOUT_SECONDS} detik."
+            stderr_text = f"Pemindaian melebihi batas waktu {batas_scan} detik."
         except asyncio.CancelledError:
             await _kill_tree(process)
             raise
