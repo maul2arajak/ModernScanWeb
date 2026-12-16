@@ -548,7 +548,7 @@ loadConfig();
 loadHistory();
 
 
-// ---- Hasil per kategori (11 kategori, status tiap tes) ----
+// ---- Hasil per kategori (12 kategori, status tiap tes) ----
 const STATUS_LABEL = { kritis: "Kritis", peringatan: "Peringatan", informasi: "Informasi", lulus: "Lulus", dilewati: "Dilewati" };
 const STATUS_ORDER = ["kritis", "peringatan", "informasi", "lulus", "dilewati"];
 
@@ -599,6 +599,17 @@ function renderCategories(cats) {
   els.categoryBox.classList.remove("hidden");
 }
 
+function renderOwasp(rows) {
+  const items = rows.map((r) => `
+      <li class="cat-test"><div>
+        <div class="t-title">${escapeHtml(r.kode)} ${escapeHtml(r.nama)}: ${escapeHtml(r.status)}</div>
+        ${r.temuan.map((t) => `<div class="t-evidence">${escapeHtml(t)}</div>`).join("")}
+        <label class="t-fix"><input type="checkbox"> ${escapeHtml(r.manual)}</label>
+      </div></li>`).join("");
+  els.categoryBox.insertAdjacentHTML("beforeend",
+    `<details class="cat"><summary><span class="cat-name">OWASP Top 10:2025</span></summary><ul class="cat-tests">${items}</ul></details>`);
+}
+
 async function loadCategories(data) {
   const done = ["completed", "timeout"].includes(data.status);
   if (!done) {
@@ -617,6 +628,7 @@ async function loadCategories(data) {
     }
     state.categoryJobId = data.id;
     renderCategories(body.categories);
+    renderOwasp(body.owasp || []);
   } catch (_) {
     els.categoryBox.classList.add("hidden");
   }

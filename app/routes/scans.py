@@ -26,6 +26,7 @@ from app.schemas import (
 )
 from app.security import enforce_rate_limit, validate_target
 from engine.katalog import anotasi_temuan, rangkum_kategori
+from engine.owasp import rangkum_owasp
 from engine.sarif import ke_sarif
 
 router = APIRouter(prefix="/api/scans", tags=["Pemindaian"])
@@ -154,7 +155,7 @@ def get_categories(job_id: str, db: Session = Depends(get_db)):
         cats = data.get("categories") or rangkum_kategori(data.get("modules", []), data.get("findings", []))
     except (OSError, ValueError, AttributeError, TypeError):
         return {"available": False, "categories": []}
-    return {"available": True, "categories": cats}
+    return {"available": True, "categories": cats, "owasp": rangkum_owasp(cats)}
 
 
 def _finding_key(f) -> tuple:

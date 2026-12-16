@@ -11,6 +11,7 @@ NAMA = {
     "CWE-79": "Cross-site Scripting",
     "CWE-89": "SQL Injection",
     "CWE-200": "Exposure of Sensitive Information to an Unauthorized Actor",
+    "CWE-209": "Generation of Error Message Containing Sensitive Information",
     "CWE-290": "Authentication Bypass by Spoofing",
     "CWE-295": "Improper Certificate Validation",
     "CWE-298": "Improper Validation of Certificate Expiration",
@@ -36,6 +37,7 @@ NAMA = {
 }
 
 PER_TES = {
+    "err-bocor": "CWE-209",
     "tls-https": "CWE-319", "tls-sertifikat": "CWE-295", "tls-masa-berlaku": "CWE-298", "tls-protokol": "CWE-327",
     "tls-cipher": "CWE-327", "tls-redirect": "CWE-319", "tls-form": "CWE-319",
     "hdr-hsts": "CWE-319", "hdr-csp": "CWE-693", "hdr-csp-kuat": "CWE-693", "hdr-clickjacking": "CWE-1021",

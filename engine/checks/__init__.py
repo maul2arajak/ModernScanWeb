@@ -21,6 +21,7 @@ from engine.checks.compliance import check_compliance_indicators
 from engine.checks.cors import check_cors_methods
 from engine.checks.crawler import check_crawler
 from engine.checks.dns_checks import check_dnssec_caa, check_email_dns, registrable_domain
+from engine.checks.errors import check_error_handling
 from engine.checks.external import check_external_content
 from engine.checks.forms import check_forms_mixed_ratelimit
 from engine.checks.http_headers import check_http_basics
@@ -37,6 +38,7 @@ __all__ = [
     "check_dnssec_caa",
     "check_external_content",
     "check_email_dns",
+    "check_error_handling",
     "check_forms_mixed_ratelimit",
     "check_google_dork_exposure",
     "check_http_basics",

@@ -37,9 +37,9 @@ def _modul(name, output="", status="OK", findings=None):
 
 
 # ---------------------------------------------------------------- katalog
-def test_ada_11_kategori_dan_tiap_kategori_punya_tes():
+def test_ada_12_kategori_dan_tiap_kategori_punya_tes():
     ids = [k[0] for k in katalog.KATEGORI]
-    assert len(ids) == 11 and len(set(ids)) == 11
+    assert len(ids) == 12 and len(set(ids)) == 12
     for kid in ids:
         assert any(t.kategori == kid for t in katalog.TES), kid
 
@@ -267,13 +267,13 @@ def test_endpoint_kategori_membaca_laporan_dan_menghitung_ulang_laporan_sementar
     lengkap = tmp_path / "report_x.json"
     lengkap.write_text(json.dumps({"categories": cats}), encoding="utf-8")
     body = client.get(f"/api/scans/{_job_dengan_laporan(lengkap)}/categories").json()
-    assert body["available"] and len(body["categories"]) == 11
+    assert body["available"] and len(body["categories"]) == 12
 
     sementara = tmp_path / "partial.json"      # tanpa kunci 'categories', seperti laporan sementara
     sementara.write_text(json.dumps({"findings": [], "modules": [_modul(M_HTTP, "Final URL : https://a.test/\n")]}),
                          encoding="utf-8")
     body = client.get(f"/api/scans/{_job_dengan_laporan(sementara)}/categories").json()
-    assert body["available"] and len(body["categories"]) == 11
+    assert body["available"] and len(body["categories"]) == 12
 
 
 def test_endpoint_kategori_tanpa_laporan_atau_laporan_rusak(client, tmp_path):

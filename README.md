@@ -12,9 +12,29 @@
 
 **ModernScanWeb** adalah alat audit keamanan website berbasis web & terminal (CLI) yang bersifat **open-source** dan dijalankan secara **lokal** (tanpa sistem login/akun). Seluruh mode pemindaian (**Cek Cepat**, **Cek Web**, **SQLMap**, **Cek Lengkap**) dan target lab lokal langsung aktif tanpa perlu setting `.env` manual.
 
+## Apa yang Bisa dan Tidak Bisa Dilakukan
+ModernScanWeb adalah **alat bantu pemeriksaan awal**, bukan pengganti pentest atau audit manual. Nilai A atau "tidak ada temuan" **bukan berarti website aman**. Temuan bisa salah (*false positive*) dan kerentanan bisa terlewat. Akurasinya belum diukur terhadap lab uji.
+
+| OWASP Top 10:2025 | Pemeriksaan otomatis | Harus dicek manual |
+|---|---|---|
+| A01 Broken Access Control | Terbatas: berkas sensitif, token CSRF | Hak akses antar pengguna (IDOR) |
+| A02 Security Misconfiguration | Header, cookie, CORS | Akun bawaan, mode debug |
+| A03 Software Supply Chain Failures | Versi pustaka/server yang terlihat | Dependensi dan proses build |
+| A04 Cryptographic Failures | TLS dan sertifikat | Hash kata sandi, enkripsi data |
+| A05 Injection | Hanya lewat tool eksternal | Form dan parameter |
+| A06 Insecure Design | Sangat terbatas: header rate limit | Alur bisnis |
+| A07 Authentication Failures | Terbatas: atribut cookie | MFA, sesi, percobaan login |
+| A08 Software or Data Integrity Failures | Terbatas: SRI | Verifikasi rilis dan pembaruan |
+| A09 Security Logging and Alerting Failures | Tidak ada | Log dan peringatan |
+| A10 Mishandling of Exceptional Conditions | Terbatas: kebocoran pesan error | Perilaku saat gagal (*fail open*) |
+
+Checklist manual tampil di halaman hasil (belum tersimpan dan belum masuk laporan unduhan).
+
+**Gunakan hanya pada website milik sendiri atau dengan izin tertulis.**
+
 ## Fitur Utama
 * **Sistem Skor & Nilai (0–100 / A+ sampai F):** Skor keseluruhan dan skor per kategori dihitung otomatis setiap kali pemindaian selesai (`engine/skor.py`).
-* **Hasil per 11 Kategori:** koneksi aman & sertifikat (TLS), header perlindungan browser, cookie & sesi, sumber pihak ketiga & proteksi bot (WAF/CDN), jejak perangkat lunak & pustaka rentan (via OSV.dev), berkas sensitif & folder terbuka, anti-pemalsuan email, integritas DNS, indikasi privasi & pembayaran (GDPR/PCI DSS), konsistensi bagi mesin pencari (cloaking), dan paparan di mesin pencari. Tiap temuan diberi label CWE. Tiap tes berstatus **kritis, peringatan, informasi, lulus**, atau **dilewati** (tidak pernah dianggap lulus bila tidak benar-benar diperiksa), lengkap dengan bukti dan saran (`engine/katalog.py`).
+* **Hasil per 12 Kategori:** koneksi aman & sertifikat (TLS), header perlindungan browser, cookie & sesi, sumber pihak ketiga & proteksi bot (WAF/CDN), jejak perangkat lunak & pustaka rentan (via OSV.dev), berkas sensitif & folder terbuka, anti-pemalsuan email, integritas DNS, indikasi privasi & pembayaran (GDPR/PCI DSS), konsistensi bagi mesin pencari (cloaking), paparan di mesin pencari, dan penanganan error. Tiap temuan diberi label CWE. Tiap tes berstatus **kritis, peringatan, informasi, lulus**, atau **dilewati** (tidak pernah dianggap lulus bila tidak benar-benar diperiksa), lengkap dengan bukti dan saran (`engine/katalog.py`).
 * **Perbandingan Otomatis (Diff):** Membandingkan hasil scan terbaru dengan scan sebelumnya pada website yang sama (temuan baru, sudah diperbaiki, dan perubahan skor).
 * **Ekspor Laporan Lengkap:** Unduh hasil dalam format **HTML**, **JSON**, **CSV** (aman dari CSV injection), **SARIF 2.1.0** (untuk GitHub Code Scanning dan CI), dan **TXT**.
 * **Riwayat Lokal SQLite:** Simpan, buka ulang, hapus satu per satu, atau hapus semua riwayat tanpa perlu server database tambahan.
@@ -90,7 +110,7 @@ Diagram dan cara menambah pemeriksaan: [`docs/ARSITEKTUR.md`](docs/ARSITEKTUR.md
 pip install -e .
 modernscan contoh.com --builtin-only              # hanya pemeriksaan bawaan (pasif)
 modernscan contoh.com --authorized -m web         # tambah tool eksternal (wajib izin)
-modernscan contoh.com --authorized -m teliti      # LAMA tapi akurat: nmap semua port, nikto terverifikasi, wapiti, testssl, nuclei -as, sqlmap level 3
+modernscan contoh.com --authorized -m teliti      # LAMA, lebih mendalam: nmap semua port, nikto terverifikasi, wapiti, testssl, nuclei -as, sqlmap level 3
 MODERNSCAN_LOGIN_PASS='***' modernscan contoh.com --authorized -m web --login-url /login --login-user akunuji   # scan seluruh situs + area setelah login (akun uji milik sendiri)
 modernscan contoh.com --builtin-only --fail-on HIGH   # untuk gerbang CI/CD
 ```

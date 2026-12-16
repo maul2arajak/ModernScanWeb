@@ -16,7 +16,7 @@ from typing import Optional
 
 from engine.config import (
     M_CLOAKING, M_COMPLIANCE, M_CORS, M_DNS, M_DNSSEC, M_DORK, M_EXTERNAL, M_FORMS,
-    M_CRAWLER, M_HTTP, M_PATHS, M_SEO, M_SOFTWARE, M_TLS, SEVERITY_RANK,
+    M_CRAWLER, M_ERRORS, M_HTTP, M_PATHS, M_SEO, M_SOFTWARE, M_TLS, SEVERITY_RANK,
 )
 from engine.cwe import tambah_cwe
 from engine.skor import grade_from_score, score_from_findings
@@ -54,6 +54,8 @@ KATEGORI = [
      "Apakah Googlebot dan pengunjung biasa melihat halaman yang sama; selisih besar bisa menandakan situs diretas."),
     ("mesin-pencari", "Paparan di Mesin Pencari",
      "Halaman atau file yang tidak semestinya terindeks, bocor lewat robots.txt, atau tercantum di sitemap."),
+    ("error", "Penanganan Error",
+     "Apakah permintaan tak wajar membuat server membocorkan stack trace atau pesan database."),
 ]
 NAMA_LAINNYA = "Pemindaian Lanjutan (Tool Eksternal)"
 DESKRIPSI_LAINNYA = "Temuan dari tool eksternal seperti nmap, nuclei, wpscan, ZAP, dan sqlmap."
@@ -111,6 +113,9 @@ TES = [
         lulus_teks="TRACE, PUT, dan DELETE tidak diizinkan di root."),
     Tes("hdr-ratelimit", "header", "Header pembatasan laju (rate limit)", M_FORMS, r"Rate Limiting",
         lulus_teks="Header rate limit terdeteksi."),
+
+    Tes("err-bocor", "error", "Pesan error tidak membocorkan detail internal", M_ERRORS, r"membocorkan detail",
+        lulus_teks="Tidak ada stack trace atau error database pada permintaan uji."),
 
     # --- Cookie
     Tes("ck-httponly", "cookie", "Cookie memakai HttpOnly", M_HTTP, r"Cookie '.*' lemah:.*No HttpOnly",
@@ -217,7 +222,7 @@ TES = [
 
 _RE = {t.id: re.compile(t.pola, re.I) for t in TES if t.pola}
 _KATEGORI_IDS = {k[0] for k in KATEGORI}
-_MODUL_DEFAULT = {M_TLS: "enkripsi", M_HTTP: "header", M_CORS: "header", M_PATHS: "file-direktori",
+_MODUL_DEFAULT = {M_ERRORS: "error", M_TLS: "enkripsi", M_HTTP: "header", M_CORS: "header", M_PATHS: "file-direktori",
                   M_DORK: "file-direktori", M_DNS: "email", M_DNSSEC: "dns", M_FORMS: "perangkat-lunak",
                   M_COMPLIANCE: "kepatuhan", M_CLOAKING: "cloaking", M_SEO: "mesin-pencari",
                   M_EXTERNAL: "konten-eksternal", M_SOFTWARE: "perangkat-lunak",

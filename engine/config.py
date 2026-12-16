@@ -9,6 +9,7 @@ SEVERITY_RANK = {"INFO": 0, "LOW": 1, "MEDIUM": 2, "HIGH": 3, "CRITICAL": 4}
 
 M_HTTP = "HTTP Headers, Cookies & Tech Audit (Built-in)"
 M_TLS = "SSL/TLS, Certificate & HTTPS Redirect Audit (Built-in)"
+M_ERRORS = "Penanganan Error - OWASP A10 (Built-in)"
 M_CORS = "CORS & HTTP Methods Audit (Built-in)"
 M_PATHS = "Sensitive Files & Endpoint Probe (Built-in)"
 M_DNS = "Email Spoofing Protection - SPF/DMARC (Built-in)"

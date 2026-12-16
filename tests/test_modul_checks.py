@@ -27,7 +27,7 @@ def _counts(findings):
 def test_paket_mengekspor_semua_pemeriksaan():
     for name in checks.__all__:
         assert callable(getattr(checks, name))
-    assert len(checks.__all__) == 15
+    assert len(checks.__all__) == 16
 
 
 def test_shim_lama_masih_bisa_diimpor():
